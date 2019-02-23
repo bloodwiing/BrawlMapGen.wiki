@@ -1,0 +1,224 @@
+# Options.json explained
+## File's tree
+```
+├─ generator
+│  ├─ info
+│  ├─ madeBy
+│  ├─ withTheHelpOf
+│  ├─ gitHub
+│  └─ version
+├─ preset
+├─ batch
+│  ├─ name
+│  ├─ map
+│  ├─ biome
+│  ├─ sizeMultiplier
+│  ├─ skipTiles
+│  ├─ exportFileName
+│  ├─ overrideBiome
+│  │  ├─ tile
+│  │  └─ type
+│  ├─ replaceTiles
+│  │  ├─ from
+│  │  └─ to
+│  ├─ specialTileRules 
+│  │  ├─ tileCode
+│  │  ├─ tileTime
+│  │  └─ tileType
+│  └─ gamemode
+├─ exportFileName
+├─ exportFolderName
+├─ saveLogFile
+└─ console
+   ├─ setup
+   ├─ tileDraw
+   ├─ orderedHorTileDraw
+   ├─ orderedTileDraw
+   ├─ saveLocation
+   └─ aal
+```
+
+
+## Tree in detail
+This section will show every single parameter's meaning + usage.
+
+
+### generator
+This doesn't affect the generator in any way, it's here to somewhat tell the user about the original creator of the bot. 
+***
+
+### 🞜 preset (string)
+The generator is designed to adapt to given files. That includes presets.
+
+A preset in BrawlMapGen is a file which describes everything needed to know for the generator to make a map. Each preset also comes with it's own folder for it's tiles.
+
+Presets usually define a game. For example, the Brawl Stars preset called `brawlstars.json` describes every tile to the generator.
+***
+
+### 🞜 batch [array]
+The generator is capable of batch exporting, below will be documented each parameter that goes in when making maps themselves.
+
+
+#### ⬦ name (string)
+The name of each map is only here for the design. If the map's name is specified in the console and logs (if enabled) when making the map the text will display `Drawing map "name"...` instead of the usual `Drawing map no "number"...`
+
+
+#### ⬦ map (string[array])
+This is the most important part when it comes to making a map. These string arrays with each of their characters describes how the map should look like, where the tiles would be. 
+
+Here is the table which explains what each letter corresponds to which tile. (This list was made using [4JR's extracted csv data](https://github.com/fourjr/bs-data/blob/master/csv/csv_logic/tiles.csv).)
+
+| Tile Code | Tile Name | More Info | Examples |
+| --- | --- | --- | --- |
+| M | blocking1 | These are the blocks are only destructible with supers. | Wooden block, Stone block |
+| X | blocking2 | These are the blocks are only destructible with supers. | Minerals / Crystals in Gem Grab, Grass block, Wood block |
+| Y | blocking3 | These are the blocks are only destructible with supers. | Crate |
+| C | blocking4 | These are the blocks are only destructible with supers. | Barrel |
+| F | forest | Also known as Bushes or Tall Grass by the community. | Grass / Bush |
+| T | respawningWall | These are the blocks are only destructible with supers though they have a "plant"-y theme to them | Cactus, Mushroom |
+| B | blockingDestroyableWithWeapon | These are easily destroyed using normal bullets. | Skulls, Vases |
+| N | fence | Name is self-explanatory | Fence |
+| W | water | Name is self-explanatory | Fence |
+| 1 | player1 | A player's spawn (when starting the game) | Blue spawn circle, Gray spawn circle |
+| 2 | player2 | A player's spawn (when starting the game) | Red spawn circle, Gray spawn circle, Big Brawler's spawn circle, Robo Boss' spawn circle |
+| 8 | objective | The objectives of each event | The vault (there are more, but they are [gamemode](#-gamemode-string) tiles) |
+
+#### ⬦ biome (integer)
+A biome in BrawlMapGen is a tile type preset. In other words: It automatically sets which asset to use out of a number when a tile code has different assets assigned.
+
+This is the biome current table (It can change):
+
+| Number | Biome name | More info | Usually used in Game Modes |
+| --- | --- | --- | --- |
+| 1 | Canyon | The more red looking background colored map | Bounty (normal), Heist (normal) |
+| 2 | Jungle | The more green looking background colored map | Bounty (normal), Heist (normal) |
+| 3 | Mine | Self-explanatory | Gem Grab (normal) |
+| 4 | Canyon Showdown | This biome is always used for Showdown | Showdown |
+| 5 | Grassfield | Also known as "The football / soccer field" | Brawl Ball |
+| 6 | Snow | The chillier version of Gem Grab's biome (NOT IMPLEMENTED YET) | Gem Grab (winter) |
+| 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars (NOT IMPLEMENTED YET) | Gem Grab (lunar) | Bounty (lunar), Heist (lunar) |
+
+#### ⬦ sizeMultiplier (integer)
+This number specified the size of each tile.
+
+If this number is set to 1, then each tile will be 1px wide.
+If this number is set to 125, then each tile will be 125px wide.
+
+It's called this way because it just multiplies each size of each tile asset by itself (each tile svg is scaled to work with 1px wide tiles).
+
+#### ⬦ skipTiles (character[array])
+This defines which tiles to leave blank completely, even skipping the background drawing.
+
+#### ⬦ exportFileName (string)
+It'll set how the image will be named when saved.
+
+#### ⬦ overrideBiome [array]
+These options change one or multiple tile types from the biome.
+
+##### ⬩ tile (string)
+This sets the tile name of which types will need to be changed from the biome defaults.
+
+##### ⬩ type (integer)
+This sets to what type will the biome default be changed.
+
+#### ⬦ replaceTiles [array]
+This array will specify the code which tiles should be replaced with what before drawing.
+
+##### ⬩ from (character)
+This is what the code will be looking for when replacing.
+
+##### ⬩ to (character)
+This is what the code will set the tile when replacing.
+
+#### ⬦ specialTileRules [array]
+Special Tile Rules or STR for short, simply tells the code to replace what tile's at which was found at N time type is.
+
+This was added because the Vaults in Heist were different, the top one was half a tile higher than the one on the bottom. STR however helped with this, since it's looking for specific tiles which were encountered N times only to change.
+
+##### ⬩ tileCode (character)
+This is what tile the code will be looking for.
+
+##### ⬩ tileTime (integer)
+This is the number which specifies the time needed of tiles encounters by the code to execute STR's rule.
+
+##### ⬩ tileType (integer)
+This tells to what type will the tile change on the conditions of the STR.
+
+#### ⬦ gamemode (string)
+Gamemodes in BrawlMapGen mean: drawing tiles in specific locations even though they were not specified in the map.
+
+When working with maps things such as the Mine in Gem Grab, the Bounty star in Bounty, the Goal flags in Brawl Ball are obvious that they should be in the locations they are, but to make things easier they are added automatically if the Game Mode is specified.
+
+This is the Gamemode table which is currently supported:
+
+| Gamemode Name | What's added |
+| --- | --- |
+| Gem Grab | The Mine |
+| Bounty | The Bounty Star |
+| Brawl Ball | The Brawl Ball, The Goal Flags |
+
+Note: Gem Grab Snow and Gem Grab Town will be added in the future.
+***
+
+### 🞜 exportFileName (string)
+If the [file name](#-exportFileName-string) isn't specified in the batch options then the code turn to the default, which is this.
+***
+
+### 🞜 exportFolderName (string) 
+When working with batch exporting it's best to keep everything clean. This parameter helps by redirecting to a different folder the code should save it's images. It can work with making a sub folder if the folder the executable is or directing it to a totally different location on your computer.
+***
+
+### 🞜 saveLogFile (boolean) 
+If this is true then everything said in the Console screen will be saved to a file, that includes errors.
+***
+
+### 🞜 console
+This group of boolean parameters tells what to write and what not to write in the console.
+
+However, errors and basic statuses like "beginning to draw map..." can't be disabled.
+
+#### ⬦ setup (boolean)
+If this is enabled then the initialization text is shown.
+
+These messages won't display anything important to you. It will only show that the bot is operating and loading.
+
+#### ⬦ tileDraw (boolean)
+This toggles the drawing announcements.
+
+The format goes like this:
+
+`operation type` [`tile code`] < y: `vertical location` / x: `horizontal location` > `action (uppercase)`
+
+This is what each operation type combination means:
+
+| Operation Types | Meaning |
+| --- | --- |
+| `g---d` | [(Gamemode)](#-gamemode-string) Drawing a tile |
+| `-s---` | [Tile skipped](#-skiptiles-characterarray) |
+| `-so--` | [(STR)](#-specialtilerules-array) Delayed to draw later Ordered tile |
+| `-soh-` | [(STR)](#-specialtilerules-array) Delayed to draw later Horizontally Ordered tile |
+| `-so-d` | [(STR)](#-specialtilerules-array) Drawing Ordered tile |
+| `-sohd` | [(STR)](#-specialtilerules-array) Drawing Horizontally Ordered tile |
+| `--o--` | Delayed to draw later Ordered tile |
+| `--oh-` | Delayed to draw later Horizontally Ordered tile |
+| `--o-d` | Drawing Ordered tile |
+| `--ohd` | Drawing Horizontally Ordered tile |
+| `----d` | Drawing a tile |
+
+#### ⬦ orderedHorTileDraw (boolean)
+This toggles messages about Horizontally Ordered Tiles.
+
+#### ⬦ orderedTileDraw (boolean)
+This toggles messages about Horizontally Ordered Tiles.
+
+#### ⬦ saveLocation (boolean)
+This toggles a message which displays where the map image was saved.
+
+#### ⬦ aal (boolean)
+AAL (Advanced Activity Logger) messages the user through console when a file is read or written in the following format:
+
+[ AAL ] READ << `file`
+
+or
+
+[ AAL ] WRITE << `file`
