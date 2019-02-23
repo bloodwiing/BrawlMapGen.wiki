@@ -1,42 +1,39 @@
 # File's tree
-```
-├─ generator
-│  ├─ info
-│  ├─ madeBy
-│  ├─ withTheHelpOf
-│  ├─ gitHub
-│  └─ version
-├─ preset
-├─ batch
-│  ├─ name
-│  ├─ map
-│  ├─ biome
-│  ├─ sizeMultiplier
-│  ├─ skipTiles
-│  ├─ exportFileName
-│  ├─ overrideBiome
-│  │  ├─ tile
-│  │  └─ type
-│  ├─ replaceTiles
-│  │  ├─ from
-│  │  └─ to
-│  ├─ specialTileRules 
-│  │  ├─ tileCode
-│  │  ├─ tileTime
-│  │  └─ tileType
-│  └─ gamemode
-├─ exportFileName
-├─ exportFolderName
-├─ saveLogFile
-└─ console
-   ├─ setup
-   ├─ tileDraw
-   ├─ orderedHorTileDraw
-   ├─ orderedTileDraw
-   ├─ saveLocation
-   └─ aal
-```
-
+- [generator](#-generator)
+  - info
+  - madeBy
+  - withTheHelpOf
+  - gitHub
+  - version
+- [preset](#-preset-string)
+- [batch](#-batch-array)
+  - [name](#-name-string)
+  - [map](#-map-stringarray)
+  - [biome](#-biome-integer)
+  - [sizeMultiplier](#-sizemultiplier-integer)
+  - [skipTiles](#-skiptiles-characterarray)
+  - [exportFileName](#-exportfilename-string)
+  - [overrideBiome](#-overridebiome-array)
+    - [tile](#-tile-string)
+    - [type](#-type-integer)
+  - [replaceTiles](#-replacetiles-array)
+    - [from](#-from-character)
+    - [to](#-to-character)
+  - [specialTileRules](#-specialtilerules-array)
+    - [tileCode](#-tilecode-character)
+    - [tileTime](#-tiletime-integer)
+    - [tileType](#-tiletype-integer)
+  - [gamemode](#-gamemode-string)
+- [exportFileName](#-exportfilename-string-1)
+- [exportFolderName](#-exportfoldername-string)
+- [saveLogFile](#-savelogfile-boolean)
+- [console](#-console)
+  - [setup](#-setup-boolean)
+  - [tileDraw](#-tiledraw-boolean)
+  - [orderedHorTileDraw](#-orderedhortiledraw-boolean)
+  - [orderedTileDraw](#-orderedtiledraw-boolean)
+  - [saveLocation](#-savelocation-boolean)
+  - [aal](#-aal-boolean)
 
 # Tree in detail
 This section will show every single parameter's meaning + usage.
