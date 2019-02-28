@@ -78,6 +78,10 @@ Here is the table which explains what each letter corresponds to which tile. (Th
 | 1 | player1 | A player's spawn (when starting the game) | Blue spawn circle, Gray spawn circle |
 | 2 | player2 | A player's spawn (when starting the game) | Red spawn circle, Gray spawn circle, Big Brawler's spawn circle, Robo Boss' spawn circle |
 | 8 | objective | The objectives of each event | The vault (there are more, but they are [gamemode](#-gamemode-string) tiles) |
+| H | springpadRight | A pad that launches player to the right | Springpad / Launchpad (Right Arrow) |
+| G | springpadLeft | A pad that launches player to the left | Springpad / Launchpad (Left Arrow) |
+| L | springpadBottom | A pad that launches player to towards the bottom of the screen | Springpad / Launchpad (Down Arrow) |
+| K | springpadTop | A pad that launches player to towards the top of the screen | Springpad / Launchpad (Up Arrow) |
 
 ### ⬦ biome (integer)
 A biome in BrawlMapGen is a tile type preset. In other words: It automatically sets which asset to use out of a number when a tile code has different assets assigned.
@@ -91,8 +95,8 @@ This is the biome current table (It can change):
 | 3 | Mine | Self-explanatory | Gem Grab (normal) |
 | 4 | Canyon Showdown | This biome is always used for Showdown | Showdown |
 | 5 | Grassfield | Also known as "The football / soccer field" | Brawl Ball |
-| 6 | Snow | The chillier version of Gem Grab's biome (NOT IMPLEMENTED YET) | Gem Grab (winter) |
-| 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars (NOT IMPLEMENTED YET) | Gem Grab (lunar) | Bounty (lunar), Heist (lunar) |
+| 6 | Snow | The chillier version of Gem Grab's biome | Gem Grab (winter) |
+| 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars | Gem Grab (lunar) | Bounty (lunar), Heist (lunar) |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -147,13 +151,15 @@ When working with maps things such as the Mine in Gem Grab, the Bounty star in B
 
 This is the Gamemode table which is currently supported:
 
-| Gamemode Name | What's added |
-| --- | --- |
-| Gem Grab | The Mine |
-| Bounty | The Bounty Star |
-| Brawl Ball | The Brawl Ball, The Goal Flags |
-
-Note: Gem Grab Snow and Gem Grab Town will be added in the future.
+| Gamemode Name | What's added | Auto biomeOverride |
+| --- | --- | --- |
+| Gem Grab | The Mine | none |
+| Bounty | The Bounty Star | none |
+| Brawl Ball | The Brawl Ball, The Goal Flags | none |
+| Snowy Gem Grab | The Snow version of the Mine | none |
+| Big Game | nothing | Player1 (Default: Blue Spawn) will be auto set to Grey Spawn, Player2 (Default: Red Spawn) to Big Brawler Spawn |
+| Robo Rumble | nothing | Player1 (Default: Blue Spawn) will be auto set to Blue Spawn, Player2 (Default: Red Spawn) to the Invisible Tile |
+| Siege | Blue Turrets Range, Red Turrets Range | The Objective (Default: Vault) will be auto set to Blue Base Turret |
 ***
 
 ## 🞜 exportFileName (string)
