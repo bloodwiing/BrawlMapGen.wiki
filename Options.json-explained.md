@@ -43,7 +43,7 @@ This section will show every single parameter's meaning + usage.
 
 
 ## 🞜 generator
-This doesn't affect the generator in any way, it's here to somewhat tell the user about the original creator of the bot. 
+This doesn't affect the generator in any way, it's here to somewhat tell the user some info about this project, like the creator and link to this GitHub repository. 
 ***
 
 ## 🞜 preset (string)
