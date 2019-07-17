@@ -1,3 +1,6 @@
+## Note
+#### This explanation uses the example of the Brawl Stars preset, which came default with this generator. (This project is called `BrawlMapGen`, so what did you expect?)
+
 # File's tree
 - [generator](#-generator)
   - info
@@ -82,6 +85,14 @@ Here is the table which explains what each letter corresponds to which tile. (Th
 | G | springpadLeft | A pad that launches player to the left | Springpad / Launchpad (Left Arrow) |
 | L | springpadBottom | A pad that launches player to towards the bottom of the screen | Springpad / Launchpad (Down Arrow) |
 | K | springpadTop | A pad that launches player to towards the top of the screen | Springpad / Launchpad (Up Arrow) |
+| P | springpadBottomRight | A pad that launches player to the bottom right | Springpad / Launchpad (Bottom Right Arrow) |
+| Z | springpadTopLeft | A pad that launches player to the top left | Springpad / Launchpad (Top Left Arrow) |
+| O | springpadBottomLeft | A pad that launches player to towards the bottom left of the screen | Springpad / Launchpad (Bottom Down Arrow) |
+| U | springpadTopRight | A pad that launches player to towards the top right of the screen | Springpad / Launchpad (Top Up Arrow) |
+| , | ikeRange | The dashed curved line which shows how far does the IKEs range go. Added automatically as a [gamemode](#-gamemode-string) tile | IKE Range |
+| Q | rails | The Rails on the Minecart Madness map. This tile has a premade path like in game and is added automatically as a [gamemode](#-gamemode-string) tile | Minecart rails |
+| E | bench1 | Benches which face the top and left of the screen | Benches |
+| A | bench2 | Benches which face the bottom and right of the screen | Benches |
 
 ### ⬦ biome (integer)
 A biome in BrawlMapGen is a tile type preset. In other words: It automatically sets which asset to use out of a number when a tile code has different assets assigned.
@@ -96,7 +107,8 @@ This is the biome current table (It can change):
 | 4 | Canyon Showdown | This biome is always used for Showdown | Showdown |
 | 5 | Grassfield | Also known as "The football / soccer field" | Brawl Ball |
 | 6 | Snow | The chillier version of Gem Grab's biome | Gem Grab (winter) |
-| 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars | Gem Grab (lunar) | Bounty (lunar), Heist (lunar) |
+| 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars | Gem Grab (lunar), Bounty (lunar), Heist (lunar) |
+| 8 | Retro | The neon themed biome | Gem Grab (retro), Bounty (retro), Heist (retro) |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -159,7 +171,11 @@ This is the Gamemode table which is currently supported:
 | Snowy Gem Grab | The Snow version of the Mine | none |
 | Big Game | nothing | Player1 (Default: Blue Spawn) will be auto set to Grey Spawn, Player2 (Default: Red Spawn) to Big Brawler Spawn |
 | Robo Rumble | nothing | Player1 (Default: Blue Spawn) will be auto set to Blue Spawn, Player2 (Default: Red Spawn) to the Invisible Tile |
+| Boss Fight | nothing | Player1 (Default: Blue Spawn) will be auto set to Blue Spawn, Player2 (Default: Red Spawn) to the Robo Boss Spawn |
 | Siege | Blue Turrets Range, Red Turrets Range | The Objective (Default: Vault) will be auto set to Blue Base Turret |
+| Railed Gem Grab | The Mine and The Minecart Rails | none |
+| Town Gem Grab | The Town version of the Mine | none |
+| Retro Gem Grab | The Recolored Town (Retro) version of the Mine | none |
 ***
 
 ## 🞜 exportFileName (string)
