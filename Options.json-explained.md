@@ -109,6 +109,9 @@ This is the biome current table (It can change):
 | 6 | Snow | The chillier version of Gem Grab's biome | Gem Grab (winter) |
 | 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars | Gem Grab (lunar), Bounty (lunar), Heist (lunar) |
 | 8 | Retro | The neon themed biome | Gem Grab (retro), Bounty (retro), Heist (retro) |
+| 9 | Mortuary | The spooky biome, home of Mortis and Frank | Gem Grab (mortuary), Showdown (mortuary) |
+| 10 | Darryl | Ship themed biome | Gem Grab (darryl), Bounty (darryl), Present Plunder (darryl) |
+| 11 | Arcade | The acade-y themed biome, possible home of 8-Bit | Gem Grab (arcade), Hot Zone (arcade) |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -176,6 +179,12 @@ This is the Gamemode table which is currently supported:
 | Railed Gem Grab | The Mine and The Minecart Rails | none |
 | Town Gem Grab | The Town version of the Mine | none |
 | Retro Gem Grab | The Recolored Town (Retro) version of the Mine | none |
+| Takedown | Boss Robot Spawn | Player1 (Default: Blue Spawn) will be auto set to Grey Spawn, Player2 (Default: Red Spawn) to Nothing |
+| Lone Star | The Bounty Star | none |
+| Mortuary Gem Grab | The Mortuary version of the Mine | none |
+| Darryl Gem Grab | The Darryl's ship version of the Mine | none |
+| Present Plunder | Nothing | The Objective (Default: Vault) will be auto set to Presents (CTF) |
+| Hot Zone | Nothing | The Objective (Default: Vault) will be auto set to Hot Zones |
 ***
 
 ## 🞜 exportFileName (string)
