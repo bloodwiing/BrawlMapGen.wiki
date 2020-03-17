@@ -1,4 +1,4 @@
-## Note
+## Note:
 #### This explanation uses the example of the Brawl Stars preset, which came default with this generator. (This project is called `BrawlMapGen`, so what did you expect?)
 
 # File's tree
@@ -26,6 +26,7 @@
     - [tileCode](#-tilecode-character)
     - [tileTime](#-tiletime-integer)
     - [tileType](#-tiletype-integer)
+  - [emptyBorderAmount](#-emptyBorderAmount-floatarray)
   - [gamemode](#-gamemode-string)
 - [exportFileName](#-exportfilename-string-1)
 - [exportFolderName](#-exportfoldername-string)
@@ -112,6 +113,7 @@ This is the biome current table (It can change):
 | 9 | Mortuary | The spooky biome, home of Mortis and Frank | Gem Grab (mortuary), Showdown (mortuary) |
 | 10 | Darryl | Ship themed biome | Gem Grab (darryl), Bounty (darryl), Present Plunder (darryl) |
 | 11 | Arcade | The acade-y themed biome, possible home of 8-Bit | Gem Grab (arcade), Hot Zone (arcade) |
+| 12 | Galaxy Arena | The Soccer / PSG Brawl Ball field | PSG Brawl Ball |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -159,6 +161,26 @@ This is the number which specifies the time needed of tiles encounters by the co
 #### ⬩ tileType (integer)
 This tells to what type will the tile change on the conditions of the STR.
 
+### ⬦ emptyBorderAmount (float[array])
+*This is optional. If not defined then the default is used.*
+
+This tells BMG what gap to leave between where the tiles are and where the image ends.
+This helps with the problem of tiles going out of the edges of the image and getting cut off.
+
+The values are in `tiles`, not `pixels`. Hence making it possible to use floating-point numbers.
+This is helpful especially when you want to have a space half the size of a single tile around.
+
+The default is `1 tile` on each side.
+
+This is how you use it:
+| Array length | Top | Bottom | Left | Right | Explaination |
+| --- | --- | --- | --- | --- | --- |
+| 0 | (default) | (default) | (default) | (default) | Using default values. |
+| 1 | `1`st value | `1`st value | `1`st value | `1`st value | The single item sets `all` borders around. |
+| 2 | `1`st value | `1`st value | `2`nd value | `2`nd value | The First item sets the `Vertical ends`, Second - `Sides` |
+| 3 | `1`st value | `2`nd value | `3`rd value | `3`rd value | First - `Top`, Second - `Bottom`, Third - `Sides` |
+| 4 | `1`st value | `2`nd value | `3`rd value | `4`th value | Values set these edges in this order: `Top, Bottom, Left, Right` |
+
 ### ⬦ gamemode (string)
 Gamemodes in BrawlMapGen mean: drawing tiles in specific locations even though they were not specified in the map.
 
@@ -185,6 +207,7 @@ This is the Gamemode table which is currently supported:
 | Darryl Gem Grab | The Darryl's ship version of the Mine | none |
 | Present Plunder | Nothing | The Objective (Default: Vault) will be auto set to Presents (CTF) |
 | Hot Zone | Nothing | The Objective (Default: Vault) will be auto set to Hot Zones |
+| PSG Brawl Ball | The Soccer Ball, The Soccer Goals | none |
 ***
 
 ## 🞜 exportFileName (string)
@@ -200,6 +223,7 @@ If this is true then everything said in the Console screen will be saved to a fi
 ***
 
 ## 🞜 console
+#### `WARNING ! THIS FEATURE AT IT'S CURRENT STATE IS VERY BUGGY!`
 This group of boolean parameters tells what to write and what not to write in the console.
 
 However, errors and basic statuses like "beginning to draw map..." can't be disabled.
@@ -248,4 +272,4 @@ AAL (Advanced Activity Logger) messages the user through console when a file is 
 
 or
 
-[ AAL ] WRITE << `file`
+[ AAL ] WRITE >> `file`
