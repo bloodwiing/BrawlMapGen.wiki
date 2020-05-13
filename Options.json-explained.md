@@ -106,14 +106,15 @@ This is the biome current table (It can change):
 | 2 | Jungle | The more green looking background colored map | Bounty (normal), Heist (normal) |
 | 3 | Mine | Self-explanatory | Gem Grab (normal) |
 | 4 | Canyon Showdown | This biome is always used for Showdown | Showdown |
-| 5 | Grassfield | Also known as "The football / soccer field" | Brawl Ball |
+| 5 | Grassfield | Also known as "The football/soccer field" | Brawl Ball |
 | 6 | Snow | The chillier version of Gem Grab's biome | Gem Grab (winter) |
 | 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars | Gem Grab (lunar), Bounty (lunar), Heist (lunar) |
 | 8 | Retro | The neon themed biome | Gem Grab (retro), Bounty (retro), Heist (retro) |
 | 9 | Mortuary | The spooky biome, home of Mortis and Frank | Gem Grab (mortuary), Showdown (mortuary) |
 | 10 | Darryl | Ship themed biome | Gem Grab (darryl), Bounty (darryl), Present Plunder (darryl) |
-| 11 | Arcade | The acade-y themed biome, possible home of 8-Bit | Gem Grab (arcade), Hot Zone (arcade) |
+| 11 | Arcade | The arcade-y themed biome, possible home of 8-Bit | Gem Grab (arcade), Hot Zone (arcade) |
 | 12 | Galaxy Arena | The Soccer / PSG Brawl Ball field | PSG Brawl Ball |
+| 13 | Gene's Lamporium | The environment introduced in Season 1 (Tara's Bazaar) | Gem Grab (lamporium), Heist (lamporium), Heist (lamporium) |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -206,8 +207,9 @@ This is the Gamemode table which is currently supported:
 | Mortuary Gem Grab | The Mortuary version of the Mine | none |
 | Darryl Gem Grab | The Darryl's ship version of the Mine | none |
 | Present Plunder | Nothing | The Objective (Default: Vault) will be auto set to Presents (CTF) |
-| Hot Zone | Nothing | The Objective (Default: Vault) will be auto set to Hot Zones |
-| PSG Brawl Ball | The Soccer Ball, The Soccer Goals | none |
+| Hot Zone | Nothing | The Objective (Default: Vault) will be auto-set to Hot Zones |
+| Bazaar Gem Grab | The Lamporium's version of the Mine | none |
+| Hot Zone (mod) | Nothing | The Objective (Default: Vault) will be auto-set to Modded Hot Zones (as seen on BrawlStats) |
 ***
 
 ## 🞜 exportFileName (string)
