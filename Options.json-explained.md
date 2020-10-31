@@ -239,7 +239,7 @@ If this is true then everything said in the Console screen will be saved to a fi
 ***
 
 ## 🞜 console
-#### `WARNING ! THIS FEATURE AT IT'S CURRENT STATE IS VERY BUGGY!`
+#### `WARNING ! THIS FEATURE AT ITS CURRENT STATE IS VERY BUGGY!`
 This group of boolean parameters tells what to write and what not to write in the console.
 
 However, errors and basic statuses like "beginning to draw map..." can't be disabled.
