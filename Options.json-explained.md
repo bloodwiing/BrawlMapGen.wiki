@@ -94,6 +94,11 @@ Here is the table which explains what each letter corresponds to which tile. (Th
 | Q | rails | The Rails on the Minecart Madness map. This tile has a premade path like in game and is added automatically as a [gamemode](#-gamemode-string) tile | Minecart rails |
 | E | bench1 | Benches which face the top and left of the screen | Benches |
 | A | bench2 | Benches which face the bottom and right of the screen | Benches |
+| c | teleporterBlue | A color-coded teleporter tile, which transports players to its other self on the map | Blue teleporter |
+| d | teleporterGreen | A color-coded teleporter tile, which transports players to its other self on the map | Green teleporter |
+| e | teleporterRed | A color-coded teleporter tile, which transports players to its other self on the map | Red teleporter |
+| f | teleporterYellow | A color-coded teleporter tile, which transports players to its other self on the map | Yellow teleporter |
+| a | RopeFence | A rope barrier, which blocks movement but allows bullets to travel through | Rope barrier |
 
 ### ⬦ biome (integer)
 A biome in BrawlMapGen is a tile type preset. In other words: It automatically sets which asset to use out of a number when a tile code has different assets assigned.
@@ -114,7 +119,10 @@ This is the biome current table (It can change):
 | 10 | Darryl | Ship themed biome | Gem Grab (darryl), Bounty (darryl), Present Plunder (darryl) |
 | 11 | Arcade | The arcade-y themed biome, possible home of 8-Bit | Gem Grab (arcade), Hot Zone (arcade) |
 | 12 | Galaxy Arena | The Soccer / PSG Brawl Ball field | PSG Brawl Ball |
-| 13 | Gene's Lamporium | The environment introduced in Season 1 (Tara's Bazaar) | Gem Grab (lamporium), Heist (lamporium), Heist (lamporium) |
+| 13 | Gene's Lamporium | The environment introduced in Season 1 (Tara's Bazaar) | Gem Grab (lamporium), Heist (lamporium) |
+| 14 | Mini City | The environment introduced in Season 2 (Summer of Monsters) | Super City Rampage, Hot Zone (mini), Gem Grab (mini), Heist (mini), Bounty (mini) |
+| 15 | Gift Shop | The environment introduced in Season 3 (Starr Park) | Gem Grab (gift), Heist (gift) |
+| 16 | Poco's Bandstand | The center of entertainment and home of Poco, El Primo and Amber | Gem Grab (bandstand), Heist (bandstand), Bounty (bandstand) |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -210,6 +218,12 @@ This is the Gamemode table which is currently supported:
 | Hot Zone | Nothing | The Objective (Default: Vault) will be auto-set to Hot Zones |
 | Bazaar Gem Grab | The Lamporium's version of the Mine | none |
 | Hot Zone (mod) | Nothing | The Objective (Default: Vault) will be auto-set to Modded Hot Zones (as seen on BrawlStats) |
+| Super City Rampage | Nothing | Player2 (Default: Red Spawn) will be auto-set to Mega Monster Spawn |
+| Mini Gem Grab | The Mini City version of the Mine | none |
+| Mini Heist | Nothing | The Objective (Default: Vault) will be auto-set to Bank |
+| Super City Rampage (mod) | Nothing | Player2 (Default: Red Spawn) will be auto-set to Modded Mega Monster Spawn (as seen on BrawlStats) |
+| Gift Gem Grab | The Gift Shop version of the Mine | none |
+| Bandstand Gem Grab | The Lamporium's version of the Mine | none |
 ***
 
 ## 🞜 exportFileName (string)
