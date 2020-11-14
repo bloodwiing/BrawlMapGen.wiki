@@ -123,6 +123,7 @@ This is the biome current table (It can change):
 | 14 | Mini City | The environment introduced in Season 2 (Summer of Monsters) | Super City Rampage, Hot Zone (mini), Gem Grab (mini), Heist (mini), Bounty (mini) |
 | 15 | Gift Shop | The environment introduced in Season 3 (Starr Park) | Gem Grab (gift), Heist (gift) |
 | 16 | Poco's Bandstand | The center of entertainment and home of Poco, El Primo and Amber | Gem Grab (bandstand), Heist (bandstand), Bounty (bandstand) |
+| 17 | Snowtell | The cold outside of a cozy hotel ran by Mr.P | Gem Grab (snowtell), Hot Zone (snowtell), Bounty (snowtell) |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
