@@ -2,6 +2,7 @@
 #### This explanation uses the example of the Brawl Stars preset, which came default with this generator. (This project is called `BrawlMapGen`, so what did you expect?)
 
 # File's tree
+- [format](#-format-integer)
 - [generator](#-generator)
   - info
   - madeBy
@@ -38,10 +39,24 @@
   - [orderedTileDraw](#-orderedtiledraw-boolean)
   - [saveLocation](#-savelocation-boolean)
   - [aal](#-aal-boolean)
+- [render](#-render)
+  - [include](#-include-integerarray)
+  - [exclude](#-exclude-integerarray)
+- [autoCrop](#-autoCrop)
+  - [enabled](#-enabled-boolean)
+  - [tiles](#-tiles-chararray)
 
 # Tree in detail
 This section will show every single parameter's meaning + usage.
 
+
+## 🞜 format (integer)
+The OPTIONS.JSON format specifier.
+
+Currently, there's only one format available in BMG (the format is documented on this page). However, there are more data formats planned for BMG's 2.0.0 release.
+
+This is a required option so as to prepare for any future releases. In order to use BMG, please set this setting to `1`.
+***
 
 ## 🞜 generator
 This doesn't affect the generator in any way, it's here to somewhat tell the user some info about this project, like the creator and link to this GitHub repository. 
@@ -50,7 +65,7 @@ This doesn't affect the generator in any way, it's here to somewhat tell the use
 ## 🞜 preset (string)
 The generator is designed to adapt to given files. That includes presets.
 
-A preset in BrawlMapGen is a file which describes everything needed to know for the generator to make a map. Each preset also comes with it's own folder for it's tiles.
+A preset in BrawlMapGen is a file that describes everything needed to know for the generator to make a map. Each preset also comes with its own folder for its tiles.
 
 Presets usually define a game. For example, the Brawl Stars preset called `brawlstars.json` describes every tile to the generator.
 ***
@@ -105,25 +120,29 @@ A biome in BrawlMapGen is a tile type preset. In other words: It automatically s
 
 This is the biome current table (It can change):
 
-| Number | Biome name | More info | Usually used in Game Modes |
+| Index | Biome name | More info | Usually used in Game Modes |
 | --- | --- | --- | --- |
-| 1 | Canyon | The more red looking background colored map | Bounty (normal), Heist (normal) |
-| 2 | Jungle | The more green looking background colored map | Bounty (normal), Heist (normal) |
-| 3 | Mine | Self-explanatory | Gem Grab (normal) |
-| 4 | Canyon Showdown | This biome is always used for Showdown | Showdown |
-| 5 | Grassfield | Also known as "The football/soccer field" | Brawl Ball |
-| 6 | Snow | The chillier version of Gem Grab's biome | Gem Grab (winter) |
-| 7 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars | Gem Grab (lunar), Bounty (lunar), Heist (lunar) |
-| 8 | Retro | The neon themed biome | Gem Grab (retro), Bounty (retro), Heist (retro) |
-| 9 | Mortuary | The spooky biome, home of Mortis and Frank | Gem Grab (mortuary), Showdown (mortuary) |
-| 10 | Darryl | Ship themed biome | Gem Grab (darryl), Bounty (darryl), Present Plunder (darryl) |
-| 11 | Arcade | The arcade-y themed biome, possible home of 8-Bit | Gem Grab (arcade), Hot Zone (arcade) |
-| 12 | Galaxy Arena | The Soccer / PSG Brawl Ball field | PSG Brawl Ball |
-| 13 | Gene's Lamporium | The environment introduced in Season 1 (Tara's Bazaar) | Gem Grab (lamporium), Heist (lamporium) |
-| 14 | Mini City | The environment introduced in Season 2 (Summer of Monsters) | Super City Rampage, Hot Zone (mini), Gem Grab (mini), Heist (mini), Bounty (mini) |
-| 15 | Gift Shop | The environment introduced in Season 3 (Starr Park) | Gem Grab (gift), Heist (gift) |
-| 16 | Poco's Bandstand | The center of entertainment and home of Poco, El Primo and Amber | Gem Grab (bandstand), Heist (bandstand), Bounty (bandstand) |
-| 17 | Snowtell | The cold outside of a cozy hotel ran by Mr.P | Gem Grab (snowtell), Hot Zone (snowtell), Bounty (snowtell) |
+| 0 | Canyon | The more red looking background colored map | Bounty (normal), Heist (normal) |
+| 1 | Jungle | The more green looking background colored map | Bounty (normal), Heist (normal) |
+| 2 | Mine | Self-explanatory | Gem Grab (normal) |
+| 3 | Canyon Showdown | This biome is always used for Showdown | Showdown |
+| 4 | Grassfield | Also known as "The football/soccer field" | Brawl Ball |
+| 5 | Snow | The chillier version of Gem Grab's biome | Gem Grab (winter) |
+| 6 | Town | This biome appeared when the Year of the Pig was being celebrated in Brawl Stars | Gem Grab (lunar), Bounty (lunar), Heist (lunar) |
+| 7 | Retro | The neon themed biome | Gem Grab (retro), Bounty (retro), Heist (retro) |
+| 8 | Mortuary | The spooky biome, home of Mortis and Frank | Gem Grab (mortuary), Showdown (mortuary) |
+| 9 | Darryl | Ship themed biome | Gem Grab (darryl), Bounty (darryl), Present Plunder (darryl) |
+| 10 | Arcade | The arcade-y themed biome, possible home of 8-Bit | Gem Grab (arcade), Hot Zone (arcade) |
+| 11 | Galaxy Arena | The Soccer / PSG Brawl Ball field | PSG Brawl Ball |
+| 12 | Gene's Lamporium | The environment introduced in Season 1 (Tara's Bazaar) | Gem Grab (lamporium), Heist (lamporium) |
+| 13 | Mini City | The environment introduced in Season 2 (Summer of Monsters) | Super City Rampage, Hot Zone (mini), Gem Grab (mini), Heist (mini), Bounty (mini) |
+| 14 | Gift Shop | The environment introduced in Season 3 (Starr Park) | Gem Grab (gift), Heist (gift) |
+| 15 | Poco's Bandstand | The center of entertainment and home of Poco, El Primo and Amber. | Gem Grab (bandstand), Heist (bandstand), Bounty (bandstand) |
+| 16 | Snowtel | The cold outside of a cozy hotel ran by Mr.P. The environment introduced in Season 4 (Holiday Getaway) | Gem Grab (snowtel), Hot Zone (snowtel), Bounty (snowtel) |
+| 17 | Scrapyard | Pam's workshop | Siege |
+| 18 | Starrforce | Colonel Ruff's spaceship. The environment introduced in Season 5 (The Starr Force!) | Gem Grab (starrforce), Hot Zone (starrforce), Bounty (starrforce) |
+| 19 | Actionshow | The wild west. The environment introduced in Season 6 (The Goldarm Gang) | Gem Grab (actionshow), Heist (actionshow), Knockout |
+| 20 | Waterpark | A dinosaur-themed beach. The environment introduced in Season 6 (The Jurassic Splash) | Gem Grab (waterpark), Bounty (actionshow), Hot Zone (waterpark), Knockout (waterpark) |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -225,6 +244,12 @@ This is the Gamemode table which is currently supported:
 | Super City Rampage (mod) | Nothing | Player2 (Default: Red Spawn) will be auto-set to Modded Mega Monster Spawn (as seen on BrawlStats) |
 | Gift Gem Grab | The Gift Shop version of the Mine | none |
 | Bandstand Gem Grab | The Lamporium's version of the Mine | none |
+| Snowtel Gem Grab | The Recolored Town (Retro) version of the Mine | none |
+| Space Gem Grab | The Starrforce's version of the Mine | none |
+| Hold The Trophy | The Golden Trophy | none |
+| Trophy Thieves | none | Present Plunder-like objectives, just with team-colored trophies |
+| Volley Brawl | Volleyball | none |
+| Basket Brawl | Basketball, Basketball hoops and Basketball throw ranges | none |
 ***
 
 ## 🞜 exportFileName (string)
@@ -240,7 +265,6 @@ If this is true then everything said in the Console screen will be saved to a fi
 ***
 
 ## 🞜 console
-#### `WARNING ! THIS FEATURE AT ITS CURRENT STATE IS VERY BUGGY!`
 This group of boolean parameters tells what to write and what not to write in the console.
 
 However, errors and basic statuses like "beginning to draw map..." can't be disabled.
@@ -290,3 +314,41 @@ AAL (Advanced Activity Logger) messages the user through console when a file is 
 or
 
 [ AAL ] WRITE >> `file`
+***
+
+## 🞜 render
+*A new option introduced in 1.9.0*
+
+This setting informs the program which maps in the [`batch` array](#-batch-array) to whitelist and blacklist.
+
+Useful for testing or for keeping the OPTIONS.JSON file without having to delete any map entries.
+
+Ignored maps will be completely skipped over. Tile pre-loading is affected by this setting.
+
+Even though it's possible to set both an [`include`](#-include-integerarray) and an [`exclude`](#-exclude-integerarray), it is recommended to only use one at a time.
+
+### ⬦ include (integer[array])
+Informs the program which maps indexes to include/whitelist. Every other index not present will be skipped.
+
+### ⬦ exclude (integer[array])
+Informs the program which maps indexes to exclude/blacklist. Indexes in this map will be skipped.
+***
+
+## 🞜 autoCrop
+*A new option introduced in 1.9.1*
+
+With the addition of a few new Brawl Stars game modes, BMG can now cut off the empty tile space present in maps.
+
+Usually, it is recommended to use this to enhance [`skipTiles`](#-skiptiles-characterarray). Having tiles that are to be skipped on the outside of the map can create a margin, however, to remove it is as simple as setting this option.
+
+### ⬦ enabled (boolean)
+A simple toggle for this feature.
+
+### ⬦ tiles (character[array])
+The list of characters to be cropped out.
+
+Even though this is optional and will not error the program, it is still incredibly recommended to be set.
+
+Leaving this option blank will cause the program to display a __warning and pause for 15 seconds__. The program will then use the first map's [`skipTiles`](#-skiptiles-characterarray) as the list of tiles to be cropped out.
+
+If you don't want the warning to be displayed, please disable this option or set your own tiles.
