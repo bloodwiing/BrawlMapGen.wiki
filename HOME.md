@@ -12,7 +12,7 @@ As of 1.9.1, there's only 1 format type supported:
 
 | Format | Name | Description | Docs |
 | --- | --- | --- | --- |
-| 1 | BMG 1.x | An old BMG format, which is the only one supported for all 1.x versions | [Link](https://github.com/thedonciuxx/BrawlMapGen/wiki/OPTIONS-Format-1) |
+| 1 | BMG 1.x | An old BMG format, which is the only one supported for all 1.x versions | [Link](/thedonciuxx/BrawlMapGen/wiki/OPTIONS-Format-1) |
 
 ## 🞜 PRESET
 
@@ -25,3 +25,9 @@ Preset is the file responsible for the alignment of assets, definitions of biome
 To learn more about how BMG utilizes all of this information to create the images or to know more about the process of creating and working on updates, please check these links out:
 
 **TBD**.
+
+## 🞜 SUPPORT
+
+If you need any help with the usage of BMG, please create an Issue on GitHub or contact me directly through Discord **@BLOODWIING#3340** (ID: 292311529213132800).
+
+I do not have a Discord server set up for BMG, SCB, and other projects to be joined publically, but if needed or requested, I will probably tidy it up and post an invite here.
