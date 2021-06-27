@@ -24,7 +24,7 @@ The only format supported by BMG 1.x is a single JSON file with all SVG metadata
 
 To learn more about how BMG utilizes all of this information to create the images or to know more about the process of creating and working on updates, please check these links out:
 
-**TBD**.
+* [Behind the Scenes: GETTING AND MAKING BMG ASSETS](/thedonciuxx/BrawlMapGen/wiki/Behind-the-Scenes:-ASSETS)
 
 ## 🞜 SUPPORT
 
