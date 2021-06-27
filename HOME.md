@@ -6,7 +6,7 @@ BMG (as of 1.9.1) is a console-based program, which takes the [OPTIONS](#-option
 
 ## 🞜 OPTIONS
 
-Options is the file responsible for instructing BMG what maps to draw, their themes, and game modes to be picked.
+Options is the file responsible for instructing BMG what maps to draw, their respective themes, and game modes.
 
 As of 1.9.1, there's only 1 format type supported:
 
