@@ -4,30 +4,25 @@
 # File's tree
 - [format](#-format-integer)
 - [generator](#-generator)
-  - info
-  - madeBy
-  - withTheHelpOf
-  - gitHub
-  - version
 - [preset](#-preset-string)
-- [batch](#-batch-array)
+- [batch[]](#-batch-array)
   - [name](#-name-string)
-  - [map](#-map-stringarray)
+  - [map[]](#-map-stringarray)
   - [biome](#-biome-integer)
   - [sizeMultiplier](#-sizemultiplier-integer)
-  - [skipTiles](#-skiptiles-characterarray)
+  - [skipTiles[]](#-skiptiles-characterarray)
   - [exportFileName](#-exportfilename-string)
-  - [overrideBiome](#-overridebiome-array)
+  - [overrideBiome[]](#-overridebiome-array)
     - [tile](#-tile-string)
     - [type](#-type-integer)
-  - [replaceTiles](#-replacetiles-array)
+  - [replaceTiles[]](#-replacetiles-array)
     - [from](#-from-character)
     - [to](#-to-character)
-  - [specialTileRules](#-specialtilerules-array)
+  - [specialTileRules[]](#-specialtilerules-array)
     - [tileCode](#-tilecode-character)
     - [tileTime](#-tiletime-integer)
     - [tileType](#-tiletype-integer)
-  - [emptyBorderAmount](#-emptyBorderAmount-floatarray)
+  - [emptyBorderAmount[]](#-emptyBorderAmount-floatarray)
   - [gamemode](#-gamemode-string)
 - [exportFileName](#-exportfilename-string-1)
 - [exportFolderName](#-exportfoldername-string)
@@ -40,11 +35,11 @@
   - [saveLocation](#-savelocation-boolean)
   - [aal](#-aal-boolean)
 - [render](#-render)
-  - [include](#-include-integerarray)
-  - [exclude](#-exclude-integerarray)
+  - [include[]](#-include-integerarray)
+  - [exclude[]](#-exclude-integerarray)
 - [autoCrop](#-autoCrop)
   - [enabled](#-enabled-boolean)
-  - [tiles](#-tiles-chararray)
+  - [tiles[]](#-tiles-chararray)
 
 # Tree in detail
 This section will show every single parameter's meaning + usage.
@@ -70,7 +65,7 @@ A preset in BrawlMapGen is a file that describes everything needed to know for t
 Presets usually define a game. For example, the Brawl Stars preset called `brawlstars.json` describes every tile to the generator.
 ***
 
-## 🞜 batch [array]
+## 🞜 batch[] [array]
 The generator is capable of batch exporting, below will be documented each parameter that goes in when making maps themselves.
 
 
@@ -78,7 +73,7 @@ The generator is capable of batch exporting, below will be documented each param
 The name of each map is only here for the design. If the map's name is specified in the console and logs (if enabled) when making the map the text will display `Drawing map "name"...` instead of the usual `Drawing map no "number"...`
 
 
-### ⬦ map (string[array])
+### ⬦ map[] (string[array])
 This is the most important part when it comes to making a map. These string arrays with each of their characters describes how the map should look like, where the tiles would be. 
 
 Here is the table which explains what each letter corresponds to which tile. (This list was made using [4JR's extracted csv data](https://github.com/fourjr/bs-data/blob/master/csv/csv_logic/tiles.csv).)
@@ -150,15 +145,15 @@ This number specified the size of each tile.
 If this number is set to 1, then each tile will be 1px wide.
 If this number is set to 125, then each tile will be 125px wide.
 
-It's called this way because it just multiplies each size of each tile asset by itself (each tile svg is scaled to work with 1px wide tiles).
+It's called this way because it just multiplies each size of each tile asset by itself (each tile SVG is scaled to work with 1px wide tiles).
 
-### ⬦ skipTiles (character[array])
+### ⬦ skipTiles[] (character[array])
 This defines which tiles to leave blank completely, even skipping the background drawing.
 
 ### ⬦ exportFileName (string)
 It'll set how the image will be named when saved.
 
-### ⬦ overrideBiome [array]
+### ⬦ overrideBiome[] [array]
 These options change one or multiple tile types from the biome.
 
 #### ⬩ tile (string)
@@ -167,7 +162,7 @@ This sets the tile name of which types will need to be changed from the biome de
 #### ⬩ type (integer)
 This sets to what type will the biome default be changed.
 
-### ⬦ replaceTiles [array]
+### ⬦ replaceTiles[] [array]
 This array will specify the code which tiles should be replaced with what before drawing.
 
 #### ⬩ from (character)
@@ -176,7 +171,7 @@ This is what the code will be looking for when replacing.
 #### ⬩ to (character)
 This is what the code will set the tile when replacing.
 
-### ⬦ specialTileRules [array]
+### ⬦ specialTileRules[] [array]
 Special Tile Rules or STR for short, simply tells the code to replace what tile's at which was found at N time type is.
 
 This was added because the Vaults in Heist were different, the top one was half a tile higher than the one on the bottom. STR however helped with this, since it's looking for specific tiles which were encountered N times only to change.
@@ -190,7 +185,7 @@ This is the number which specifies the time needed of tiles encounters by the co
 #### ⬩ tileType (integer)
 This tells to what type will the tile change on the conditions of the STR.
 
-### ⬦ emptyBorderAmount (float[array])
+### ⬦ emptyBorderAmount[] (float[array])
 *This is optional. If not defined then the default is used.*
 
 This tells BMG what gap to leave between where the tiles are and where the image ends.
@@ -319,18 +314,18 @@ or
 ## 🞜 render
 *A new option introduced in 1.9.0*
 
-This setting informs the program which maps in the [`batch` array](#-batch-array) to whitelist and blacklist.
+This setting informs the program which maps in the [`batch[]` array](#-batch-array) to whitelist and blacklist.
 
 Useful for testing or for keeping the OPTIONS.JSON file without having to delete any map entries.
 
 Ignored maps will be completely skipped over. Tile pre-loading is affected by this setting.
 
-Even though it's possible to set both an [`include`](#-include-integerarray) and an [`exclude`](#-exclude-integerarray), it is recommended to only use one at a time.
+Even though it's possible to set both an [`include[]`](#-include-integerarray) and an [`exclude[]`](#-exclude-integerarray), it is recommended to only use one at a time.
 
-### ⬦ include (integer[array])
+### ⬦ include[] (integer[array])
 Informs the program which maps indexes to include/whitelist. Every other index not present will be skipped.
 
-### ⬦ exclude (integer[array])
+### ⬦ exclude[] (integer[array])
 Informs the program which maps indexes to exclude/blacklist. Indexes in this map will be skipped.
 ***
 
@@ -339,16 +334,16 @@ Informs the program which maps indexes to exclude/blacklist. Indexes in this map
 
 With the addition of a few new Brawl Stars game modes, BMG can now cut off the empty tile space present in maps.
 
-Usually, it is recommended to use this to enhance [`skipTiles`](#-skiptiles-characterarray). Having tiles that are to be skipped on the outside of the map can create a margin, however, to remove it is as simple as setting this option.
+Usually, it is recommended to use this to enhance [`skipTiles[]`](#-skiptiles-characterarray). Having tiles that are to be skipped on the outside of the map can create a margin, however, to remove it is as simple as setting this option.
 
 ### ⬦ enabled (boolean)
 A simple toggle for this feature.
 
-### ⬦ tiles (character[array])
+### ⬦ tiles[] (character[array])
 The list of characters to be cropped out.
 
 Even though this is optional and will not error the program, it is still incredibly recommended to be set.
 
-Leaving this option blank will cause the program to display a __warning and pause for 15 seconds__. The program will then use the first map's [`skipTiles`](#-skiptiles-characterarray) as the list of tiles to be cropped out.
+Leaving this option blank will cause the program to display a __warning and pause for 15 seconds__. The program will then use the first map's [`skipTiles[]`](#-skiptiles-characterarray) as the list of tiles to be cropped out.
 
 If you don't want the warning to be displayed, please disable this option or set your own tiles.
