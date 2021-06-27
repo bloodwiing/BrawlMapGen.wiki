@@ -121,6 +121,6 @@ It can be very tiring to work on these tiles, but to be honest, it's quite satis
 
 Though I'm not too happy with some steps of updating BMG, which is what I hope to solve with BMG 2.x, we'll see, I guess.
 
-If you have some questions about BMG, please don't hesitate to ask me on Discord! My @ and ID are in the [HOME](/thedonciuxx/BrawlMapGen/wiki) page.
+If you have some questions about BMG, please don't hesitate to ask me on Discord! My @ and ID are in the [HOME](/thedonciuxx/BrawlMapGen/wiki#-support) page.
 
 Until then, see you in the next update!
