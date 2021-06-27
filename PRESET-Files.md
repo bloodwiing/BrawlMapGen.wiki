@@ -173,7 +173,7 @@ However it was never fully implemented, but the option was still kept. This opti
 ### ⬦ tileLinks
 To make some tiles adapt to similar neighbors, the tileLinks feature comes to help.
 
-With the usage of rules, you can change what [tileType](#-tileTypes-array) will BMG use to render.
+With the usage of rules, you can change what [tileType[]](#-tileTypes-array) will BMG use to render.
 
 #### ⬩ rules[] [array]
 The list of different conditions a tile can meet.
@@ -312,7 +312,7 @@ The `tile` must be the string name of the tile, __not the character representati
 ***
 
 ## 🞜 defaultBiome
-Similar to the [`biomes` array](#-biomes-array), except it's a single one used as a base which is overridden by every biome.
+Similar to the [`biomes[]` array](#-biomes-array), except it's a single one used as a base which is overridden by every biome.
 
 The Brawl Stars preset, uses this option to define all the tiles which don't really change between biomes, like Teleporters and Benches, but is also used if the [OPTIONS file](/thedonciuxx/BrawlMapGen/wiki/OPTIONS-Format-1) uses a biome that's not defined in BMG, so it becomes an "invalid biome" with the magenta black checkerboard pattern as the background.
 ***
@@ -323,11 +323,11 @@ This is where different game modes can be defined.
 A game mode in BMG is more like an applied external edit on the map, which can add new tiles or change existing ones.
 
 ### ⬦ name (string)
-Different to how [biomes](#-biomes-array) require an index in the [OPTIONS file](/thedonciuxx/BrawlMapGen/wiki/OPTIONS-Format-1), game modes load by their name.
+Different to how [biomes[]](#-biomes-array) require an index in the [OPTIONS file](/thedonciuxx/BrawlMapGen/wiki/OPTIONS-Format-1), game modes load by their name.
 
 Therefore this option is not just for display purposes.
 
-### ⬦ specialTiles[] (array)
+### ⬦ specialTiles[] [array]
 Special Tiles are tiles added to the map without editing the actual map data.
 
 They have parameters such as `tile`, `type`, `position`, and `drawOrder`.
@@ -371,18 +371,18 @@ There are 2 configurations for the draw order:
 
 The Brawl Stars preset uses the `1` configuration for IKE and Basket brawl ranges and `2` for the rest.
 
-### ⬦ overrideBiome[] (array)
+### ⬦ overrideBiome[] [array]
 If the maps share the same character for objectives and want the character to look different depending on the game mode, then this option comes into play.
 
 With `overrideBiome` you can modify the biome settings because of a game mode. Like changing the spawns: instead of just being team-colored to having different designs.
 
-The `tile` and `type` object array is in a similar format to the [biome](#-biomes-array)'s [defaults](#-defaults-array).
+The `tile` and `type` object array is in a similar format to the [biome[]](#-biomes-array)'s [defaults[]](#-defaults-array).
 
-### ⬦ mapModder[] (array)
+### ⬦ mapModder[] [array]
 Though sometimes replacing a tile with a game mode tile in the actual map data is better. This is why game modes can modify the maps using this option.
 
 The objects consist of 2 fields: `tile` and `position`.
 
 The `tile` requires the actual tile name and __not the character representation__.
 
-While the position encoding is similar to how [`specialTiles`](#-specialTiles-array)'s [`position`](#-position-string) field.
+While the position encoding is similar to how [`specialTiles[]`](#-specialTiles-array)'s [`position`](#-position-string) field.
