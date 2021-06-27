@@ -81,7 +81,7 @@ This has to do with the SVG format and the conversion between millimeters to pix
 
 Adding on to that issue, the fact that all SVG documents are scaled to fit a tile size of 1 px, makes some scenarios look very jarring.
 
-The idea was to make BMG draw below the two tiles in between the two by just repeating the pixel line. But it needed some rewriting, therefore it was canceled but still left as a valid option. There is a chance to see this working in BMG 2.x.
+The idea was to make BMG draw below and in between the two tiles by just repeating the pixel line. But it needed some rewriting, therefore it was canceled but still left as a valid option. There is a chance to see this working in BMG 2.x.
 ***
 
 ## 🞜 ignoreTiles[] (character[array])
