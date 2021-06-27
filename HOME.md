@@ -16,9 +16,9 @@ As of 1.9.1, there's only 1 format type supported:
 
 ## 🞜 PRESET
 
-Preset is the file responsible for the alignment of assets, definitions of biomes, and game modes.
+Preset are the collections of files responsible for the alignment of assets, definitions of biomes, and game modes.
 
-**Documentation is TBD**.
+The only format supported by BMG 1.x is a single JSON file with all SVG metadata. The documentation can be found here: [link](/thedonciuxx/BrawlMapGen/wiki/PRESET-Files)
 
 ## 🞜 INNER-WORKINGS
 
