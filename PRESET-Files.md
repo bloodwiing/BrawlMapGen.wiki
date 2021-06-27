@@ -106,7 +106,7 @@ This array not just defines each tile, but also defines the assets they use, the
 ### ⬦ tileName (string)
 The name of the tile.
 
-This option is only used for display and navigation purposes. It has no effect on generation.
+This option is used as an "ID" for the tile, which is used in [biomes[]](#-biomes-array) and [gamemodes[]](#-gamemodes-array).
 
 ### ⬦ tileCode (character)
 The character representing the tile.
