@@ -2,13 +2,13 @@
 
 ### This is the official place to find documentation on the [OPTIONS](#-options), [PRESET](#-preset) files, and back-end explanation.
 
-BMG (as of 1.9.1) is a console-based program, which takes the [OPTIONS](#-options) file and uses the SVG files along with the declarations in the [PRESET](#-preset) file to generate flat, yet high-resolution map representations.
+BMG (as of 1.0) is a console-based program, which takes the [OPTIONS](#-options) file and uses the SVG files along with the declarations in the [PRESET](#-preset) file to generate flat, yet high-resolution map representations.
 
 ## 🞜 OPTIONS
 
 Options is the file responsible for instructing BMG what maps to draw, their respective themes, and game modes.
 
-As of 1.9.1, there's only 1 format type supported:
+As of 1.0, there's only 1 format type supported:
 
 | Format | Name | Description | Docs |
 | --- | --- | --- | --- |
