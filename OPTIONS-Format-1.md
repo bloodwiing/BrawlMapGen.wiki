@@ -40,6 +40,13 @@
 - [autoCrop](#-autoCrop)
   - [enabled](#-enabled-boolean)
   - [tiles[]](#-tiles-chararray)
+- [assetSwitchers](#-assetSwitchers-array)
+  - [find](#-find)
+    - tile
+    - type
+  - [replace](#-replace)
+    - tile
+    - type
 
 # Tree in detail
 This section will show every single parameter's meaning + usage.
@@ -76,7 +83,7 @@ The name of each map is only here for the design. If the map's name is specified
 ### ⬦ map[] (string[array])
 This is the most important part when it comes to making a map. These string arrays with each of their characters describes how the map should look like, where the tiles would be. 
 
-Here is the table which explains what each letter corresponds to which tile. (This list was made using [4JR's extracted csv data](https://github.com/fourjr/bs-data/blob/master/csv/csv_logic/tiles.csv).)
+Here is the table which explains what each letter corresponds to which tile. (This list was extracted from the file `tiles.csv` in the game client.)
 
 | Tile Code | Tile Name | More Info | Examples |
 | --- | --- | --- | --- |
@@ -109,6 +116,11 @@ Here is the table which explains what each letter corresponds to which tile. (Th
 | e | teleporterRed | A color-coded teleporter tile, which transports players to its other self on the map | Red teleporter |
 | f | teleporterYellow | A color-coded teleporter tile, which transports players to its other self on the map | Yellow teleporter |
 | a | RopeFence | A rope barrier, which blocks movement but allows bullets to travel through | Rope barrier |
+| v | intervalDamage | Spikes that retract and extend to deal damage and block paths | Spikes |
+| x | damage | Showdown-styled poison clouds | Poison Cloud |
+| y | healing | A pad that heals the player above | Heal pad |
+| z | slow | A tile that slows down all brawlers who step on it | Slowing pad |
+| w | fast | A tile that speeds up all brawlers who step on it | Speeding pad |
 
 ### ⬦ biome (integer)
 A biome in BrawlMapGen is a tile type preset. In other words: It automatically sets which asset to use out of a number when a tile code has different assets assigned.
@@ -347,3 +359,29 @@ Even though this is optional and will not error the program, it is still incredi
 Leaving this option blank will cause the program to display a __warning and pause for 15 seconds__. The program will then use the first map's [`skipTiles[]`](#-skiptiles-characterarray) as the list of tiles to be cropped out.
 
 If you don't want the warning to be displayed, please disable this option or set your own tiles.
+***
+
+## 🞜 assetSwitchers [array]
+*A new option introduced in 1.9.2*
+
+Using [`overrideBiome`](#-overridebiome-array) is helpful when it comes to a single map that should have a slightly different theme, but sometimes there come assets where we just want to avoid and replace.
+
+This option is global - meaning it affects every single map and is the last check before drawing a tile. So even after all overrides and modding, the asset will just never be rendered in the final image.
+
+It is more recommended to use the [`overrideBiome`](#-overridebiome-array) for more control, but if there is a repeating override then use this option to help save the hassle of copying and pasting.
+
+The assetSwitcher also supports replacing assets between different tile classes. So a poison cloud can appear as a bunch of bounty stars - this is not possible with [`overrideBiome`](#-overridebiome-array)s.
+
+Sometimes maps are just made to appear differently to different regions of the world, this is the tool for that.
+
+### ⬦ find
+An object of 2 fields: `tile` and `type`.
+
+The `tile` refers to the tile's name, not the representative code, while the `type` is an integer and refers to the "type" or variation of the tile.
+
+This combination is used to narrow the switcher down to a single asset, an SVG file that it will try to replace.
+
+### ⬦ replace
+Same fields as [`find`](#-find).
+
+This also narrows it down to an asset, but this will be the asset that will be used instead of the original one to draw the tile.
