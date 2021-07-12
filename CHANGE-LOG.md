@@ -304,3 +304,10 @@ I also want to update the renderer to support animated rendering, but that also 
 AMG 2.x is still just a concept, a prototype, currently, instead of just preloading assets, it uses a system called the "TileRegistry", which is similar to how BMG 1.x loads, but instead of storing images, it's more complex image relation data, like transforms.
 
 AMG 2.x was teased a bit ([Imgur MP4 reupload](https://i.imgur.com/sOW9zuy.mp4)), but it was not really truly revealed.
+***
+
+### Hope it was interesting!
+
+Obviously, this page will only keep expanding, but for that to happen, time must pass...
+
+See you in the next update.
