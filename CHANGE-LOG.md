@@ -17,6 +17,8 @@ Quick navigation:
 * [1.9](#-version-19) - The Breaking update
 * [1.9.1](#-version-191) - AutoCropping
 * [1.9.2](#-version-192) - AssetSwitcher and Render passes
+* [1.9.3](#-version-193) - Randomizations and Map Metadata
+* [1.9.4](#-version-194) - AMG!Blocks and Programmable backgrounds
 * [2.x](#-version-2x) - New start
 ***
 
@@ -284,6 +286,51 @@ I wanted to make it possible to set up BMG to render the same map in multiple wa
 Rendering passes are a different story. For a long time, the only way to draw something below and before everything was to use a game mode setting. But some tiles are not really meant to have any height, they're meant to be part of the ground, which was not possible with my current implementation of ordering.
 
 So I made BMG do 2 passes: one by rendering everything with a negative order value, and the other by rendering everything that has a positive or 0 order value or doesn't have one at all.
+***
+
+## 🞜 Version 1.9.3
+###### Jul 29, 2021
+
+Randomizations and Map Metadata.
+
+<img src="https://i.imgur.com/0RzFlOw.png" width="300" />
+<br/>
+<img src="https://i.imgur.com/Iq4CYPH.png" width="300" />
+
+This was a really interesting update, because I was adding tiles that Supercell doesn't show, I had to make my own bolt tile. But I thought it would be visually more interesting to look at the maps if the bolts had different angles - that's how I got the idea for randomizations.
+
+The other feature was showing extra data on the maps that weren't part of the map - that's Map Metadata. It's basically extra "tiles" that can be added anywhere. One implementation of those is the spawn order of bolts by displaying numbers. Though it's not on GitHub due to a lot troubles finding the best design for the numbers.
+***
+
+## 🞜 Version 1.9.4
+###### Aug 12, 2021
+
+AMG!Blocks and Programmable backgrounds.
+
+<img src="https://i.imgur.com/XJSM6lg.png" width="250" />
+
+This update was really complicated to make, but also extremely rewarding!
+
+One of the project users asked if I could make the Volley Brawl background in BMG, my quick answer was: "not without code changes".
+
+You see.. Backgrounds on BMG were static and hardcoded - they were always a chequerboard pattern with 2 color parameters. You couldn't do anything more complex than that. But then came the puzzling question of how could I even make backgrounds soft-coded.
+
+I decided to make it possible to code in JSON files, may not look pretty or readable at all, but it would solve parsing and I could make a schema to help out coding in that language.
+
+That's when AMG!Blocks were born, a JSON programming language for BMG. (It's `AMG` and not `BMG` on purpose. It can be confusing, but anything non-Brwal Stars is called "AMG")
+
+It took a while, but I eventually, after a few days of coding, got it working, and quite well actually.
+
+<img src="https://i.imgur.com/YTiHtZI.png" width="250" />
+
+I finally acquired the freedom that was missing for backgrounds.
+
+<img src="https://i.imgur.com/U3mJaCt.png" width="500" />
+<br/>
+<img src="https://i.imgur.com/MhggMto.png" width="500" />
+
+There are none yet, but I will make a wiki page documenting the AMG!Blocks.
+
 ***
 
 ## 🞜 Version 2.x
