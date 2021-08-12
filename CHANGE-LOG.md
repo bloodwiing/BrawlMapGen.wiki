@@ -317,7 +317,7 @@ You see.. Backgrounds on BMG were static and hardcoded - they were always a cheq
 
 I decided to make it possible to code in JSON files, may not look pretty or readable at all, but it would solve parsing and I could make a schema to help out coding in that language.
 
-That's when AMG!Blocks were born, a JSON programming language for BMG. (It's `AMG` and not `BMG` on purpose. It can be confusing, but anything non-Brwal Stars is called "AMG")
+That's when AMG!Blocks were born, a JSON programming language for BMG. (It's `AMG!Blocks` and not `BMG!Blocks` on purpose. It can be confusing, but anything non-Brwal Stars is called "AMG")
 
 It took a while, but I eventually, after a few days of coding, got it working, and quite well actually.
 
