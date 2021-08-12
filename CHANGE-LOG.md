@@ -307,7 +307,7 @@ The other feature was showing extra data on the maps that weren't part of the ma
 
 AMG!Blocks and Programmable backgrounds.
 
-<img src="https://i.imgur.com/XJSM6lg.png" width="250" />
+<img src="https://i.imgur.com/pAczgEO.png" width="250" />
 
 This update was really complicated to make, but also extremely rewarding!
 
@@ -321,13 +321,13 @@ That's when AMG!Blocks were born, a JSON programming language for BMG. (It's `AM
 
 It took a while, but I eventually, after a few days of coding, got it working, and quite well actually.
 
-<img src="https://i.imgur.com/YTiHtZI.png" width="250" />
+<img src="https://i.imgur.com/zgY0hCQ.png" width="250" />
 
 I finally acquired the freedom that was missing for backgrounds.
 
-<img src="https://i.imgur.com/U3mJaCt.png" width="500" />
+<img src="https://i.imgur.com/vRFCk3J.png" width="500" />
 <br/>
-<img src="https://i.imgur.com/MhggMto.png" width="500" />
+<img src="https://i.imgur.com/msdtFFH.png" width="500" />
 
 There are none yet, but I will make a wiki page documenting the AMG!Blocks.
 
