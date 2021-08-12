@@ -24,6 +24,7 @@
     - [tileType](#-tiletype-integer)
   - [emptyBorderAmount[]](#-emptyBorderAmount-floatarray)
   - [gamemode](#-gamemode-string)
+  - [randomSeed](#-randomSeed-integer)
 - [exportFileName](#-exportfilename-string-1)
 - [exportFolderName](#-exportfoldername-string)
 - [saveLogFile](#-savelogfile-boolean)
@@ -47,6 +48,9 @@
   - [replace](#-replace)
     - tile
     - type
+- [randomizers](#-randomizers)
+  - enabled
+  - [seed](#-seed-integer)
 
 # Tree in detail
 This section will show every single parameter's meaning + usage.
@@ -257,6 +261,11 @@ This is the Gamemode table which is currently supported:
 | Trophy Thieves | none | Present Plunder-like objectives, just with team-colored trophies |
 | Volley Brawl | Volleyball | none |
 | Basket Brawl | Basketball, Basketball hoops and Basketball throw ranges | none |
+
+### ⬦ randomSeed (integer)
+*A new option introduced in 1.9.3*
+
+The map-specific seed. This value updates the randomizer, which also affects any other maps after the one with a set seed. Use this feature if you want maps to look the same randomized.
 ***
 
 ## 🞜 exportFileName (string)
@@ -385,3 +394,12 @@ This combination is used to narrow the switcher down to a single asset, an SVG f
 Same fields as [`find`](#-find).
 
 This also narrows it down to an asset, but this will be the asset that will be used instead of the original one to draw the tile.
+***
+
+## 🞜 randomizers
+*A new option introduced in 1.9.3*
+
+All options related to tile randomizations. You can toggle this feature with the `enabled` boolean property of this object.
+
+### ⬦ seed (integer)
+The seed of which to randomize everything, the same as setting a seed for the first map in the array.
