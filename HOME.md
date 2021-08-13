@@ -1,6 +1,6 @@
 # BMG Wiki
 
-### This is the official place to find documentation on the [OPTIONS](#-options), [PRESET](#-preset) files, [AMG!Blocks](#-amg-blocks) and back-end explanation.
+### This is the official place to find documentation on the [OPTIONS](#-options), [PRESET](#-preset) files, [AMG!Blocks](#-amgblocks) and back-end explanation.
 
 BMG (as of 1.0) is a console-based program, which takes the [OPTIONS](#-options) file and uses the SVG files along with the declarations in the [PRESET](#-preset) file to generate flat, yet high-resolution map representations.
 
