@@ -1,5 +1,5 @@
 ## BMG WIKI
-***
+#### [MAIN PAGE](/thedonciuxx/BrawlMapGen/wiki)
 
 ### *DOCUMENTATION*
 * [OPTIONS](/thedonciuxx/BrawlMapGen/wiki/OPTIONS-Format-1) file
