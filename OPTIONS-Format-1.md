@@ -239,6 +239,7 @@ This is the Game Mode table which is currently supported:
 
 | Game Mode Name | What's added | Auto biomeOverride |
 | --- | --- | --- |
+| Heist | none | none |
 | Gem Grab | The Mine | none |
 | Bounty | The Bounty Star | none |
 | Brawl Ball | The Brawl Ball, The Goal Flags | none |
