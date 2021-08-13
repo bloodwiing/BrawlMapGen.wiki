@@ -1,6 +1,6 @@
 # BMG Wiki
 
-### This is the official place to find documentation on the [OPTIONS](#-options), [PRESET](#-preset) files, and back-end explanation.
+### This is the official place to find documentation on the [OPTIONS](#-options), [PRESET](#-preset) files, [AMG!Blocks](#-amg-blocks) and back-end explanation.
 
 BMG (as of 1.0) is a console-based program, which takes the [OPTIONS](#-options) file and uses the SVG files along with the declarations in the [PRESET](#-preset) file to generate flat, yet high-resolution map representations.
 
@@ -18,7 +18,15 @@ As of 1.0, there's only 1 format type supported:
 
 Preset are the collections of files responsible for the alignment of assets, definitions of biomes, and game modes.
 
-The only format supported by BMG 1.x is a single JSON file with all SVG metadata. The documentation can be found here: [link](/thedonciuxx/BrawlMapGen/wiki/PRESET-Files)
+The only format supported by BMG 1.x is a single JSON file with all SVG metadata. The documentation can be found here: [link](/thedonciuxx/BrawlMapGen/wiki/PRESET-Files).
+
+## 🞜 AMG!Blocks
+
+A solution to a programmical challenge, which allows allows anyone to write interpretable code in JSON objects.
+
+Even though, while on BMG 1.9.4, they're limited to backgrounds, after some more refinement and expansion they are planned to be extended to be used in more options.
+
+To find more information about AMG!Blocks you can go [here](/thedonciuxx/BrawlMapGen/wiki/MAIN-Blocks).
 
 ## 🞜 INNER-WORKINGS
 
