@@ -26,9 +26,9 @@ As mentioned previously, there are multiple types of AMG!Blocks. Here's the list
 
 If you wanted to scroll though every single type of block, here's where you can:
 
-- [`ACTION` Blocks]()
-- [`CONDITION` Blocks]()
-- [`VALUE` Blocks]()
+- [`ACTION` Blocks](/thedonciuxx/BrawlMapGen/wiki/BLOCKS-ACTION)
+- [`CONDITION` Blocks](/thedonciuxx/BrawlMapGen/wiki/BLOCKS-CONDITION)
+- [`VALUE` Blocks](/thedonciuxx/BrawlMapGen/wiki/BLOCKS-VALUE)
 ***
 
 ## DESCRIPTIONS
