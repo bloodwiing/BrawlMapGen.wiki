@@ -25,6 +25,11 @@
   - [emptyBorderAmount[]](#-emptyBorderAmount-floatarray)
   - [gamemode](#-gamemode-string)
   - [randomSeed](#-randomSeed-integer)
+  - [mapMetadata](#-mapMetadata-dictionary)
+    - \<metadata_ID\>
+      - x
+      - y
+      - t
 - [exportFileName](#-exportfilename-string-1)
 - [exportFolderName](#-exportfoldername-string)
 - [saveLogFile](#-savelogfile-boolean)
@@ -102,7 +107,7 @@ Here is the table which explains what each letter corresponds to which tile. (Th
 | W | water | Name is self-explanatory | Fence |
 | 1 | player1 | A player's spawn (when starting the game) | Blue spawn circle, Gray spawn circle |
 | 2 | player2 | A player's spawn (when starting the game) | Red spawn circle, Gray spawn circle, Big Brawler's spawn circle, Robo Boss' spawn circle |
-| 8 | objective | The objectives of each event | The vault (there are more, but they are [gamemode](#-gamemode-string) tiles) |
+| 8 | objective | The objectives of each event | The vault (there are more, but they are [Game Mode](#-gamemode-string) tiles) |
 | H | springpadRight | A pad that launches player to the right | Springpad / Launchpad (Right Arrow) |
 | G | springpadLeft | A pad that launches player to the left | Springpad / Launchpad (Left Arrow) |
 | L | springpadBottom | A pad that launches player to towards the bottom of the screen | Springpad / Launchpad (Down Arrow) |
@@ -111,8 +116,8 @@ Here is the table which explains what each letter corresponds to which tile. (Th
 | Z | springpadTopLeft | A pad that launches player to the top left | Springpad / Launchpad (Top Left Arrow) |
 | O | springpadBottomLeft | A pad that launches player to towards the bottom left of the screen | Springpad / Launchpad (Bottom Down Arrow) |
 | U | springpadTopRight | A pad that launches player to towards the top right of the screen | Springpad / Launchpad (Top Up Arrow) |
-| , | ikeRange | The dashed curved line which shows how far does the IKEs range go. Added automatically as a [gamemode](#-gamemode-string) tile | IKE Range |
-| Q | rails | The Rails on the Minecart Madness map. This tile has a premade path like in game and is added automatically as a [gamemode](#-gamemode-string) tile | Minecart rails |
+| , | ikeRange | The dashed curved line which shows how far does the IKEs range go. Added automatically as a [Game Mode](#-gamemode-string) tile | IKE Range |
+| Q | rails | The Rails on the Minecart Madness map. This tile has a premade path like in game and is added automatically as a [Game Mode](#-gamemode-string) tile | Minecart rails |
 | E | bench1 | Benches which face the top and left of the screen | Benches |
 | A | bench2 | Benches which face the bottom and right of the screen | Benches |
 | c | teleporterBlue | A color-coded teleporter tile, which transports players to its other self on the map | Blue teleporter |
@@ -154,6 +159,8 @@ This is the biome current table (It can change):
 | 18 | Starrforce | Colonel Ruff's spaceship. The environment introduced in Season 5 (The Starr Force!) | Gem Grab (starrforce), Hot Zone (starrforce), Bounty (starrforce) |
 | 19 | Actionshow | The wild west. The environment introduced in Season 6 (The Goldarm Gang) | Gem Grab (actionshow), Heist (actionshow), Knockout |
 | 20 | Waterpark | A dinosaur-themed beach. The environment introduced in Season 6 (The Jurassic Splash) | Gem Grab (waterpark), Bounty (actionshow), Hot Zone (waterpark), Knockout (waterpark) |
+| 21 | **[CUSTOM]** Volley Arena | A modded version of the Galaxy Arena that has a red and blue background. Made to match the in-game look. | Volley Brawl |
+| 22 | **[CUSTOM]** Galaxy Arena | A modded version of the Galaxy Arena that has a more accurate grass background. Made to match the in-game look. | PSG Brawl Ball |
 
 ### ⬦ sizeMultiplier (integer)
 This number specified the size of each tile.
@@ -222,41 +229,29 @@ This is how you use it:
 | 4 | `1`st value | `2`nd value | `3`rd value | `4`th value | Values set these edges in this order: `Top, Bottom, Left, Right` |
 
 ### ⬦ gamemode (string)
-Gamemodes in BrawlMapGen mean: drawing tiles in specific locations even though they were not specified in the map.
+Game Modes in BrawlMapGen mean: drawing tiles in specific locations even though they were not specified in the map.
 
 When working with maps things such as the Mine in Gem Grab, the Bounty star in Bounty, the Goal flags in Brawl Ball are obvious that they should be in the locations they are, but to make things easier they are added automatically if the Game Mode is specified.
 
-This is the Gamemode table which is currently supported:
+This is the Game Mode table which is currently supported:
 
-| Gamemode Name | What's added | Auto biomeOverride |
+#### **_NOTE: Some of the Biomes have been removed due to a new feature in version 1.9.4_**
+
+| Game Mode Name | What's added | Auto biomeOverride |
 | --- | --- | --- |
 | Gem Grab | The Mine | none |
 | Bounty | The Bounty Star | none |
 | Brawl Ball | The Brawl Ball, The Goal Flags | none |
-| Snowy Gem Grab | The Snow version of the Mine | none |
 | Big Game | nothing | Player1 (Default: Blue Spawn) will be auto set to Grey Spawn, Player2 (Default: Red Spawn) to Big Brawler Spawn |
 | Robo Rumble | nothing | Player1 (Default: Blue Spawn) will be auto set to Blue Spawn, Player2 (Default: Red Spawn) to the Invisible Tile |
 | Boss Fight | nothing | Player1 (Default: Blue Spawn) will be auto set to Blue Spawn, Player2 (Default: Red Spawn) to the Robo Boss Spawn |
-| Siege | Blue Turrets Range, Red Turrets Range | The Objective (Default: Vault) will be auto set to Blue Base Turret |
-| Railed Gem Grab | The Mine and The Minecart Rails | none |
-| Town Gem Grab | The Town version of the Mine | none |
-| Retro Gem Grab | The Recolored Town (Retro) version of the Mine | none |
 | Takedown | Boss Robot Spawn | Player1 (Default: Blue Spawn) will be auto set to Grey Spawn, Player2 (Default: Red Spawn) to Nothing |
 | Lone Star | The Bounty Star | none |
-| Mortuary Gem Grab | The Mortuary version of the Mine | none |
-| Darryl Gem Grab | The Darryl's ship version of the Mine | none |
 | Present Plunder | Nothing | The Objective (Default: Vault) will be auto set to Presents (CTF) |
 | Hot Zone | Nothing | The Objective (Default: Vault) will be auto-set to Hot Zones |
-| Bazaar Gem Grab | The Lamporium's version of the Mine | none |
 | Hot Zone (mod) | Nothing | The Objective (Default: Vault) will be auto-set to Modded Hot Zones (as seen on BrawlStats) |
 | Super City Rampage | Nothing | Player2 (Default: Red Spawn) will be auto-set to Mega Monster Spawn |
-| Mini Gem Grab | The Mini City version of the Mine | none |
-| Mini Heist | Nothing | The Objective (Default: Vault) will be auto-set to Bank |
 | Super City Rampage (mod) | Nothing | Player2 (Default: Red Spawn) will be auto-set to Modded Mega Monster Spawn (as seen on BrawlStats) |
-| Gift Gem Grab | The Gift Shop version of the Mine | none |
-| Bandstand Gem Grab | The Lamporium's version of the Mine | none |
-| Snowtel Gem Grab | The Recolored Town (Retro) version of the Mine | none |
-| Space Gem Grab | The Starrforce's version of the Mine | none |
 | Hold The Trophy | The Golden Trophy | none |
 | Trophy Thieves | none | Present Plunder-like objectives, just with team-colored trophies |
 | Volley Brawl | Volleyball | none |
@@ -266,6 +261,21 @@ This is the Gamemode table which is currently supported:
 *A new option introduced in 1.9.3*
 
 The map-specific seed. This value updates the randomizer, which also affects any other maps after the one with a set seed. Use this feature if you want maps to look the same randomized.
+
+### ⬦ mapMetadata \<dictionary\>
+*A new option introduced in 1.9.3*
+
+Extra map data that isn't part of the actual map. This can be used to display numbers, or to draw extra assets on top.
+
+The type of this parameter is a Dictionary. The key is the "ID" of the metadata, which is defined in the preset file, while the value is an array of metadatas.
+
+Map Metadata has 3 fields. The `x` and `y` is the location in the map, while the `t` is the "type" of metadata.<br/>
+Differently from tile tyles, metadata can have their own types, but they reference assets from actual tiles.
+
+The list of currently supported metadatas and their types:
+| Metadata ID | Description | Type Count | Types Explained |
+| --- | --- | --- | --- |
+| bolts | The numbers that display the spawn order of the bolts in Siege | 11 | Types change the number displayed. The `10` index shows a `...` |
 ***
 
 ## 🞜 exportFileName (string)
@@ -301,17 +311,18 @@ This is what each operation type combination means:
 
 | Operation Types | Meaning |
 | --- | --- |
-| `g---d` | [(Gamemode)](#-gamemode-string) Drawing a tile |
-| `-s---` | [Tile skipped](#-skiptiles-characterarray) |
-| `-so--` | [(STR)](#-specialtilerules-array) Delayed to draw later Ordered tile |
-| `-soh-` | [(STR)](#-specialtilerules-array) Delayed to draw later Horizontally Ordered tile |
-| `-so-d` | [(STR)](#-specialtilerules-array) Drawing Ordered tile |
-| `-sohd` | [(STR)](#-specialtilerules-array) Drawing Horizontally Ordered tile |
-| `--o--` | Delayed to draw later Ordered tile |
-| `--oh-` | Delayed to draw later Horizontally Ordered tile |
-| `--o-d` | Drawing Ordered tile |
-| `--ohd` | Drawing Horizontally Ordered tile |
-| `----d` | Drawing a tile |
+| `m--o--` | [(Map Metadata)](#-mapmetadata-dictionary) Delayed to draw later Ordered tile |
+| `-g---d` | [(Game Mode)](#-gamemode-string) Drawing a tile |
+| `--s---` | [Tile skipped](#-skiptiles-characterarray) |
+| `--so--` | [(STR)](#-specialtilerules-array) Delayed to draw later Ordered tile |
+| `--soh-` | [(STR)](#-specialtilerules-array) Delayed to draw later Horizontally Ordered tile |
+| `--so-d` | [(STR)](#-specialtilerules-array) Drawing Ordered tile |
+| `--sohd` | [(STR)](#-specialtilerules-array) Drawing Horizontally Ordered tile |
+| `---o--` | Delayed to draw later Ordered tile |
+| `---oh-` | Delayed to draw later Horizontally Ordered tile |
+| `---o-d` | Drawing Ordered tile |
+| `---ohd` | Drawing Horizontally Ordered tile |
+| `-----d` | Drawing a tile |
 
 ### ⬦ orderedHorTileDraw (boolean)
 This toggles messages about Horizontally Ordered Tiles.
